@@ -1,0 +1,5 @@
+﻿  BankClients.cpp
+D:\Programming Advices\(Corss 7) All Details\Simple BankClients System\BankClients\BankClients.cpp(35,23): warning C4267: '=': conversion from 'size_t' to 'short', possible loss of data
+D:\Programming Advices\(Corss 7) All Details\Simple BankClients System\BankClients\BankClients.cpp(374,1): warning C4715: 'UpdateClientByAccountNumber': not all control paths return a value
+D:\Programming Advices\(Corss 7) All Details\Simple BankClients System\BankClients\BankClients.cpp(337,1): warning C4715: 'DeleteClientByAccountNumber': not all control paths return a value
+  BankClients.vcxproj -> D:\Programming Advices\(Corss 7) All Details\Simple BankClients System\BankClients\x64\Debug\BankClients.exe
