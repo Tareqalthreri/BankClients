@@ -1,69 +1,111 @@
-# Bank Client Management System
+# Simple Bank Clients Management System
+> A basic C++ console application to manage bank client records. This project allows users to display, add, delete, update, and search for clients using their [Account Numbers]. It demonstrates fundamental C++ concepts such as structures, functions, vectors, enumerations, file handling, and basic input/output operations.
 
-> **Development status:** This project represents the current implementation stage. Additional requirements and features are expected in later lessons and will be documented when they are introduced.
-
-## Overview
-
-<!-- Explain the purpose of the project and the problem it addresses in your own words. -->
-
-[Write the project overview here.]
 
 ## Features
 
-<!-- Keep this list limited to features implemented in the current version. -->
-
-- Display all clients
-- Add a new client
-- Delete a client
-- Update client information
-- Find a client by account number
+- **Display Clients:** Read From File and Display All Client Records.
+- **Add New Client:** Add a New Client After Checking That The Account Number Does Not Already Exist In The File.
+- **Delete Client:** Find an Existing Client, Confirm The Delete, Mark it For Deletion in Memory (Vector), and Rewrite The Data Cliens File Without The Marked Record.
+- **Update Client:** Find an Existing Client, Confirm The Update, and modify all client details except the account number.
+- **Find Client:** Search For a Client By Account Number.
 
 ## Screenshots
 
-<!-- Add screenshots of the actual program screens to the screenshots/ folder. -->
+### Main Menu Screen
+![Main Menu](Screenshots/MainMenue.png)
 
-<!-- Remove the comment markers around each image after adding the corresponding file. -->
+---
 
-<!--
-![Main Menu](screenshots/main-menu.png)
-![Client List](screenshots/client-list.png)
-![Add Client](screenshots/add-client.png)
-![Delete Client](screenshots/delete-client.png)
-![Update Client](screenshots/update-client.png)
-![Find Client](screenshots/find-client.png)
--->
+### Show Clients Screen
+![Client List](Screenshots/ShowClients.png)
 
-## Technologies
+---
 
-- C++
-- [Add the compiler or development environment used, if relevant.]
+### Add New Client Screen
+![Add Client](Screenshots/AddNewClient.png)
 
-## Data Storage
+---
 
-<!-- Explain how client records are currently stored and retrieved. -->
+### Delete Client Screen
+![Delete Client](Screenshots/DeleteClient.png)
 
-[Describe the current use of Clients.txt and the record format here.]
+---
 
-## How to Run
+### Update Client Screen
+![Update Client](Screenshots/UpdateClient.png)
 
-<!-- Add build and execution instructions that match the final repository structure. -->
+---
 
-[Write the required steps here.]
+### Find Client Screen
+![Find Client](Screenshots/FindClient.png)
 
-## Project Structure
+---
 
-<!-- Add the repository tree after organizing the files and folders. -->
+### End Program Screen
+![End Screen](Screenshots/EndScreen.png)
+
+
+## Technologies Used
+
+- Language: C++
+- Standard Library: iostream, string, vector, iomanip.
+- File Handling: fstream.
+- Programming Paradigm: Procedural Programming.
+
+### Data Storage Format
+---
+Client records are persisted in a text file named `Clients.txt`.
+
+Each client is stored as a separate line, with fields separated by the `#//#` delimiter. The fields are stored in the following order:
+
+1. **Account Number**
+2. **PIN Code**
+3. **Full Name**
+4. **Phone Number**
+5. **Account Balance**
+6. **The `MarkForDelete` field is used temporarily in memory and is not written to the file.**
+
+**Example record:**
 
 ```text
-[Add the project directory tree here]
+A101#//#1234#//#Tareq Abdo#//#777123456#//#5000.00
 ```
 
 ## Development Status
 
-**Implemented:** The features listed above are part of the current version.
+**Implemented in the current code:** The five client-management operations listed above.
 
-**Pending requirements:** Additional requirements are expected in later lessons. This section will be updated as those requirements become clear and are implemented.
+**Pending requirements:** 
 
 ## Technical Documentation
 
-See [Technical Documentation](docs/TECHNICAL_DOCUMENTATION.md) for details about the program structure, data flow, function responsibilities, and design decisions.
+For the current program flow, data model, file format, feature workflows, function responsibilities, and implementation notes, see [Technical Documentation](DOCUMENTATION.md).
+
+## Learning Highlights
+
+**1. Menu Navigation**
+
+Learning how to implement a mechanism that returns to the main menu after completing an operation, allowing the program to continue running and accept new user choices.
+
+**2. File-Based Deletion**
+
+Learning how to delete a client from a file by identifying the target record, rebuilding the file while excluding that record, and then synchronizing the in-memory data with the updated file contents.
+
+**3. Modular Program Design**
+
+Learning how to divide a program into smaller, independent functions, where each operation handles its own responsibilities and data-loading requirements.
+
+**4. Selective Data Loading**
+
+Understanding that not all operations require loading client records, and that loading data only when needed helps avoid unnecessary file operations and ensures access to up-to-date data.
+
+**5. Memory vs. File Searching**
+
+Understanding the difference between searching for clients in the in-memory `vector` and checking the data file directly when adding a new client to ensure that the account number is not duplicated.
+
+## Sample Data Notice
+
+All client data used in this project, including names, account numbers, PIN codes, phone numbers, and account balances, is fictional and intended solely for testing and demonstration purposes.
+
+No real customer or personal information is used in this project.
