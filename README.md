@@ -46,17 +46,17 @@
 ---
 
 ### Transactions Menu Screen
-![Transactions Menu](Screenshots/TransactionsMenu.png)
+![Transactions Menu](Screenshots/TransactionMenue.png)
 
 ---
 
 ### Deposit Screen
-![Deposit](Screenshots/Deposit.png)
+![Deposit](Screenshots/DepositScreen.png)
 
 ---
 
 ### Withdraw Screen
-![Withdraw](Screenshots/Withdraw.png)
+![Withdraw](Screenshots/WithDrawScreen.png)
 
 ---
 
