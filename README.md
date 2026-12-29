@@ -1,14 +1,17 @@
 # Simple Bank Clients Management System
-> A basic C++ console application to manage bank client records. This project allows users to display, add, delete, update, and search for clients using their [Account Numbers]. It demonstrates fundamental C++ concepts such as structures, functions, vectors, enumerations, file handling, and basic input/output operations.
 
+> A basic C++ console application to manage bank client records. This project allows users to display, add, delete, update, and search for clients using their account numbers. It implements CRUD (Create, Read, Update, Delete) operations for client records and provides basic financial transaction features, including deposits, withdrawals, and total balance calculation. It demonstrates fundamental C++ concepts such as structures, functions, vectors, enumerations, file handling, and basic input/output operations.
 
 ## Features
 
-- **Display Clients:** Read From File and Display All Client Records.
-- **Add New Client:** Add a New Client After Checking That The Account Number Does Not Already Exist In The File.
-- **Delete Client:** Find an Existing Client, Confirm The Delete, Mark it For Deletion in Memory (Vector), and Rewrite The Data Cliens File Without The Marked Record.
-- **Update Client:** Find an Existing Client, Confirm The Update, and modify all client details except the account number.
-- **Find Client:** Search For a Client By Account Number.
+- **Display Clients:** Read from the file and display all client records.
+- **Add New Client:** Add a new client after checking that the account number does not already exist in the file.
+- **Delete Client:** Find an existing client, confirm the deletion, mark it for deletion in memory (vector), and rewrite the client data file without the marked record.
+- **Update Client:** Find an existing client, confirm the update, and modify all client details except the account number.
+- **Find Client:** Search for a client by account number.
+- **Deposit:** Find a client, enter a deposit amount, confirm the transaction, and add the amount to the client's balance.
+- **Withdraw:** Find a client, enter a withdrawal amount, check it against the available balance, confirm the transaction, and subtract it from the client's balance.
+- **Total Balances:** Display the clients' balances and calculate their combined total.
 
 ## Screenshots
 
@@ -42,9 +45,28 @@
 
 ---
 
+### Transactions Menu Screen
+![Transactions Menu](Screenshots/TransactionsMenu.png)
+
+---
+
+### Deposit Screen
+![Deposit](Screenshots/Deposit.png)
+
+---
+
+### Withdraw Screen
+![Withdraw](Screenshots/Withdraw.png)
+
+---
+
+### Total Balances Screen
+![Total Balances](Screenshots/TotalBalances.png)
+
+---
+
 ### End Program Screen
 ![End Screen](Screenshots/EndScreen.png)
-
 
 ## Technologies Used
 
@@ -54,7 +76,7 @@
 - Programming Paradigm: Procedural Programming.
 
 ### Data Storage Format
----
+
 Client records are persisted in a text file named `Clients.txt`.
 
 Each client is stored as a separate line, with fields separated by the `#//#` delimiter. The fields are stored in the following order:
@@ -64,19 +86,24 @@ Each client is stored as a separate line, with fields separated by the `#//#` de
 3. **Full Name**
 4. **Phone Number**
 5. **Account Balance**
-6. **The `MarkForDelete` field is used temporarily in memory and is not written to the file.**
+
+The `MarkForDelete` field is used temporarily in memory and is not written to the file. Deposit and withdrawal operations update the fifth field (`Account Balance`) and save the updated client records to `Clients.txt`. The program does not store a separate transaction history.
 
 **Example record:**
 
 ```text
-A101#//#1234#//#Tareq Abdo#//#777123456#//#5000.00
+A101#//#1234#//#Tareq Abdo#//#777123456#//#5000.000000
 ```
 
 ## Development Status
 
-**Implemented in the current code:** The five client-management operations listed above.
+**Implemented Features:**
 
-**Pending requirements:** 
+- Client Management (CRUD operations).
+- Financial Transactions (Deposit and Withdraw).
+- Total Balances calculation and display.
+
+The Transactions section, which was a pending requirement in the initial version, has now been implemented.
 
 ## Technical Documentation
 
@@ -86,7 +113,7 @@ For the current program flow, data model, file format, feature workflows, functi
 
 **1. Menu Navigation**
 
-Learning how to implement a mechanism that returns to the main menu after completing an operation, allowing the program to continue running and accept new user choices.
+Learning how to organize the main menu and a separate transactions menu, route user selections to feature screens, and return between the menus.
 
 **2. File-Based Deletion**
 
@@ -94,15 +121,19 @@ Learning how to delete a client from a file by identifying the target record, re
 
 **3. Modular Program Design**
 
-Learning how to divide a program into smaller, independent functions, where each operation handles its own responsibilities and data-loading requirements.
+Learning how to divide a program into smaller functions, where each operation handles its own responsibilities and data-loading requirements.
 
 **4. Selective Data Loading**
 
-Understanding that not all operations require loading client records, and that loading data only when needed helps avoid unnecessary file operations and ensures access to up-to-date data.
+Understanding that not all operations require loading client records. Each feature loads the data it needs when it is entered, rather than maintaining one application-wide vector. This keeps data access within the relevant feature, although entering different screens can cause repeated file reads.
 
 **5. Memory vs. File Searching**
 
 Understanding the difference between searching for clients in the in-memory `vector` and checking the data file directly when adding a new client to ensure that the account number is not duplicated.
+
+**6. Balance Transactions**
+
+Learning how to update a client's balance, save the changed records to a file, validate a withdrawal against the available balance, and calculate the total balances of all clients.
 
 ## Sample Data Notice
 
